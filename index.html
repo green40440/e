@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cookie Puncher — cookiepuncher.fun</title>
+
+  <style>
+    :root {
+      --bg: #f7e6c4;
+      --panel: #ffffff;
+      --text: #3a2c1a;
+      --btn: #f5d19c;
+      --btn-hover: #f0c27b;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: var(--text);
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 40px;
+    }
+
+    #cookie {
+      width: 220px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      user-select: none;
+    }
+
+    #cookie:active {
+      transform: scale(0.9);
+    }
+
+    .shop {
+      margin: 30px auto;
+      padding: 15px;
+      background: var(--panel);
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .shop button {
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0;
+      background: var(--btn);
+      border: none;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .shop button:hover {
+      background: var(--btn-hover);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🍪 Cookie Puncher</h1>
+
+  <h2 id="count">Cookies: 0</h2>
+
+  <img src="https://i.imgur.com/3ZQ3Z9V.png" id="cookie">
+
+  <div class="shop">
+    <h3>Shop</h3>
+    <button id="cursorBtn">🖱️ Cursor — 10 cookies (+1 cps)</button>
+    <button id="grandpaBtn">👴 Grandpa — 100 cookies (+5 cps)</button>
+  </div>
+
+<script>
+  let cookies = 0;
+  let cps = 0;
+
+  const cookie = document.getElementById("cookie");
+  const count = document.getElementById("count");
+  const cursorBtn = document.getElementById("cursorBtn");
+  const grandpaBtn = document.getElementById("grandpaBtn");
+
+  function update() {
+    count.textContent = "Cookies: " + Math.floor(cookies);
+  }
+
+  cookie.addEventListener("click", () => {
+    cookies++;
+    update();
+  });
+
+  cursorBtn.onclick = () => {
+    if (cookies >= 10) {
+      cookies -= 10;
+      cps += 1;
+      update();
+    }
+  };
+
+  grandpaBtn.onclick = () => {
+    if (cookies >= 100) {
+      cookies -= 100;
+      cps += 5;
+      update();
+    }
+  };
+
+  setInterval(() => {
+    cookies += cps;
+    update();
+  }, 1000);
+</script>
+
+</body>
+</html>
